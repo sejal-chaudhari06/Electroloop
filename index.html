@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ElectroLoop | Repair • Reuse • Resell</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header><div class="nav">
+ <div><div class="brand">Electro<span>Loop</span> ♻</div><div class="tag">SMART ELECTRONIC REPAIR, REUSE & RESALE</div></div>
+ <nav>
+  <button class="active" data-page="home">Home</button><button data-page="market">Marketplace</button><button data-page="sell">Sell a Device</button><button data-page="repair">Repair Help</button>
+ </nav>
+ <button class="outline" id="loginBtn">Login / Sign up</button>
+</div></header>
+<main class="container">
+<section id="homePage">
+ <div class="hero"><div><div class="eyebrow">A second life for electronics</div><h1>Repair it.<br>Reuse it.<br><span style="color:#6fe3d5">Loop it.</span></h1>
+ <p>Buy and sell pre-loved electronics, discover repair support, and give your devices a smarter, greener future — all in one place.</p>
+ <div class="hero-actions"><button class="primary" onclick="showPage('market')">Explore marketplace →</button><button class="outline" onclick="showPage('repair')">Request a repair</button></div></div>
+ <div class="hero-art">💻　🔧<br>♻️</div></div>
+ <div class="stats"><div class="stat"><b>Buy & Sell</b><small>Pre-loved devices and accessories</small></div><div class="stat"><b>Repair Support</b><small>Find help before replacing a device</small></div><div class="stat"><b>Reuse More</b><small>Reduce electronic waste together</small></div></div>
+ <div class="section-head"><div><h2>Explore electronics</h2><p>Browse sample listings from the ElectroLoop marketplace.</p></div><button class="outline" onclick="showPage('market')">View all</button></div>
+ <div class="grid" id="homeProducts"></div>
+ <div class="features"><div class="feature"><div class="icon">🛒</div><h3>Marketplace</h3><p>Discover used and refurbished electronics, compare listings, and contact sellers.</p></div><div class="feature"><div class="icon">🛠️</div><h3>Repair & customise</h3><p>Describe your device issue and request repair or customisation support.</p></div><div class="feature"><div class="icon">🌱</div><h3>Responsible reuse</h3><p>Keep useful electronics in circulation and help reduce e-waste.</p></div></div>
+</section>
+<section id="marketPage" class="hidden">
+ <div class="section-head"><div><h2>Electronics marketplace</h2><p>Search devices and accessories available for resale.</p></div><button class="primary" onclick="showPage('sell')">＋ List an item</button></div>
+ <div class="toolbar"><input class="field" id="search" placeholder="Search laptop, phone, headphones…"><select id="category"><option value="All">All categories</option><option>Phones</option><option>Laptops</option><option>Accessories</option><option>Components</option></select><select id="sort"><option value="default">Sort: Recommended</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+ <div class="grid" id="marketProducts"></div>
+</section>
+<section id="sellPage" class="hidden">
+ <div class="panel"><h2>List your electronic device</h2><p class="small">Add a few details so potential buyers can understand your item.</p>
+ <form id="sellForm" class="form-grid">
+  <div class="form-group"><label>Device / product name *</label><input class="field" name="name" required placeholder="e.g. Dell Inspiron laptop"></div>
+  <div class="form-group"><label>Category *</label><select name="category" required><option value="">Choose category</option><option>Phones</option><option>Laptops</option><option>Accessories</option><option>Components</option></select></div>
+  <div class="form-group"><label>Price (₹) *</label><input class="field" name="price" type="number" min="1" required placeholder="e.g. 8500"></div>
+  <div class="form-group"><label>Condition *</label><select name="condition"><option>Good</option><option>Like new</option><option>Refurbished</option><option>For parts / repair</option></select></div>
+  <div class="form-group full"><label>Short description</label><textarea name="description" placeholder="Mention model, age, features, and any known issues…"></textarea></div>
+  <div class="form-group full"><label>Seller contact (email or phone) *</label><input class="field" name="contact" required placeholder="Your contact details"></div>
+  <div class="form-group full"><button class="primary" type="submit">Publish listing</button></div>
+ </form><div class="notice">Demo note: listings are saved in this browser using local storage. This prototype does not process payments or publish to a shared server.</div></div>
+</section>
+<section id="repairPage" class="hidden">
+ <div class="panel"><h2>Request repair or customisation</h2><p class="small">Tell us what is happening with your device. This is a frontend demo request form.</p>
+ <form id="repairForm" class="form-grid">
+  <div class="form-group"><label>Your name *</label><input class="field" name="name" required></div><div class="form-group"><label>Contact *</label><input class="field" name="contact" required placeholder="Email or phone"></div>
+  <div class="form-group"><label>Device type *</label><select name="device"><option>Mobile phone</option><option>Laptop / computer</option><option>Audio device</option><option>Home electronics</option><option>Other</option></select></div>
+  <div class="form-group"><label>Service needed *</label><select name="service"><option>Repair</option><option>Customisation / upgrade</option><option>Diagnosis</option><option>Data / software support</option></select></div>
+  <div class="form-group full"><label>Describe the issue *</label><textarea name="issue" required placeholder="Explain the problem or customisation you need…"></textarea></div>
+  <div class="form-group full"><button class="primary" type="submit">Submit repair request</button></div>
+ </form><div class="notice">In the complete team project, this form can be connected to the Flask backend and repair-shop quotation module.</div></div>
+</section>
+</main>
+<footer><b>ElectroLoop</b> · Repair • Reuse • Resell • Recycle<br><span style="opacity:.75">A course-project prototype for a smarter and greener electronics ecosystem.</span></footer>
+<div id="toast" class="toast hidden"></div>
+<div id="loginModal" class="modal-back hidden"><div class="modal"><button style="float:right;background:transparent;font-size:20px" onclick="closeLogin()">×</button><h2>Welcome to ElectroLoop</h2><p class="small">Sign in UI preview — authentication will be connected by the backend team.</p><label class="small">Email</label><input class="field" type="email" placeholder="you@example.com" style="margin:7px 0 13px"><label class="small">Password</label><input class="field" type="password" placeholder="Enter password"><button class="primary" style="width:100%;margin-top:17px" onclick="toast('Login screen demo: backend authentication is not connected yet.')">Continue</button></div></div>
+  <script src="js/script.js"></script>
+</body></html>
